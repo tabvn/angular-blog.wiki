@@ -9,7 +9,8 @@
 * Server/middleware.json add : 
 
 
-```"parse": {
+```javascript
+"parse": {
     "body-parser#json": {
       "params": {
         "limit": "50mb"
@@ -21,7 +22,8 @@
         "extended": true
       }
     }
-  },```
+  },
+```
    
 
 * in server/model-config.json create new model , set public false 
