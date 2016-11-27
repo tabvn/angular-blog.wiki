@@ -7,7 +7,7 @@
 
 ## Configurations:
 * Server/middleware.json add : 
-`"parse": {
+    `"parse": {
     "body-parser#json": {
       "params": {
         "limit": "50mb"
@@ -21,6 +21,7 @@
     }
   },`
 * in server/model-config.json create new model , set public false 
+
 `"container": {
     "dataSource": "storage",
     "public": false
@@ -31,7 +32,9 @@
     "dataSource": "db",
     "public": true
   },`
+
 * Create file providers.json if you are using amazone s3 storage file upload: 
+
 `{
   "rackspace": {
     "username": "your-rackspace-username",
@@ -44,12 +47,15 @@
   }
 }
 `
+
 * create /server/models/container.js 
+
 `module.exports = function(Container) {
 
 };
 `
 * Create file /server/models/container.json 
+
 `{
   "name": "container",
   "base": "Model",
@@ -73,6 +79,7 @@
   "methods": {}
 }`
 * Create /common/model/file.js
+
 `'use strict';
 
 module.exports = function (File) {
