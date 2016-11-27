@@ -28,7 +28,8 @@
 
 * in server/model-config.json create new model , set public false 
 
-`"container": {
+```javascript
+"container": {
     "dataSource": "storage",
     "public": false
   },`
@@ -37,11 +38,13 @@
 `"file": {
     "dataSource": "db",
     "public": true
-  },`
+  },
+```
 
 * Create file providers.json if you are using amazone s3 storage file upload: 
 
-`{
+```javascript
+{
   "rackspace": {
     "username": "your-rackspace-username",
     "apiKey": "your-rackspace-api-key",
@@ -52,17 +55,19 @@
     "keyId": "your-amazon-key-id"
   }
 }
-`
+```
 
 * create /server/models/container.js 
 
-`module.exports = function(Container) {
+```javascript
+module.exports = function(Container) {
 
 };
-`
+```
 * Create file /server/models/container.json 
 
-`{
+```javascript
+{
   "name": "container",
   "base": "Model",
   "properties": {},
@@ -83,10 +88,14 @@
     }
   ],
   "methods": {}
-}`
+}
+```
+
 * Create /common/model/file.js
 
-`'use strict';
+```javascript
+
+'use strict';
 
 module.exports = function (File) {
 
@@ -215,10 +224,11 @@ module.exports = function (File) {
 
 
 };
-`
+```
 
 * Create /common/models/file.json
-`{
+```javascript
+{
   "name": "file",
   "base": "PersistedModel",
   "idInjection": true,
@@ -302,4 +312,4 @@ module.exports = function (File) {
   ],
   "methods": {}
 }
-`
+```
