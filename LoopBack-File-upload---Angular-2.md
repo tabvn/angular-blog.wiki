@@ -1,8 +1,10 @@
 # Loopback Upload file + Angular 2 
 ## Component need install: 
+
 * loopback-component-storage: https://github.com/strongloop/loopback-component-storage
 * Documents: https://apidocs.strongloop.com/loopback-component-storage/#loopback-storage-service
 * Example: https://github.com/strongloop/loopback-example-storage
+
 ## Configurations:
 * Server/middleware.json add : 
 `"parse": {
