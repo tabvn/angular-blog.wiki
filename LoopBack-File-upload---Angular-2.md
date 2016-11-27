@@ -472,3 +472,135 @@ export class ImageUploadComponent implements OnInit, OnChanges {
 </div>
 
 ```
+
+* File services
+
+```javascript
+import {Injectable} from '@angular/core';
+import {Headers, Http, Response} from '@angular/http';
+
+import 'rxjs/add/operator/toPromise'
+import 'rxjs/add/operator/catch';
+import 'rxjs/add/operator/map';
+import {Observable}     from 'rxjs/Observable';
+import {Tabvn} from "./tabvn";
+import {FileObject} from "./file";
+import {unescape} from "querystring";
+import {User} from "./user/user";
+
+
+@Injectable()
+export class FileService {
+  private headers = new Headers({
+    // 'Content-Type': 'application/json',
+    'Authorization': Tabvn.auth().getCurrentUserSession(),
+  });
+
+  private fileUrl = Tabvn.config().get('serverUrl') + '/files';
+
+
+  constructor(private http: Http) {
+
+    this.updateHeaders();
+  }
+
+  updateHeaders() {
+
+    let currentUser: any = Tabvn.auth().currentUser();
+
+    if (!currentUser) {
+      this.headers.delete("Authorization");
+    } else {
+
+      let sessionToken: any = Tabvn.auth().getCurrentUserSession();
+      this.headers.set("Authorization", sessionToken);
+    }
+  }
+
+  delete(id): Observable<any> {
+
+
+    this.updateHeaders();
+    this.headers.set("Content-Type", "application/json");
+
+    let url = this.fileUrl + '/' + id;
+    return this.http.delete(url, {headers: this.headers}).map(res => res).catch(err=>{
+      return Observable.throw(err);
+    })
+
+  }
+
+  upload(file): Observable<FileObject> {
+
+
+    this.updateHeaders();
+
+    let data = new FormData();
+    data.append("file", file);
+
+    return this.http.post(this.fileUrl + '/upload', data, {headers: this.headers}).map(res=> res.json()).catch(err => {
+      return Observable.throw(err);
+    });
+
+
+  }
+
+
+  private handleError(error: any): Promise<any> {
+    return Promise.reject(error.message || error);
+  }
+
+
+  dataURItoBlob(dataURI) {
+    // convert base64/URLEncoded data component to raw binary data held in a string
+    var byteString;
+    if (dataURI.split(',')[0].indexOf('base64') >= 0)
+      byteString = atob(dataURI.split(',')[1]);
+    else
+
+      byteString = unescape(dataURI.split(',')[1]);
+
+    // separate out the mime component
+    var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+
+    // write the bytes of the string to a typed array
+    var ia = new Uint8Array(byteString.length);
+    for (var i = 0; i < byteString.length; i++) {
+      ia[i] = byteString.charCodeAt(i);
+    }
+
+    return new Blob([ia], {type: mimeString});
+  }
+
+  validateFile(file): boolean {
+
+    let fileAcceptTypes: string[] = Tabvn.config().get('fileUploadAcceptTypes');
+    let fileSizeMaximum: number = Tabvn.config().get('fileUploadMaximumSize');
+
+
+    let fileType = file.type;
+    let fileSize = file.size;
+
+
+    for (let ftype of fileAcceptTypes) {
+
+
+      if (ftype === fileType && fileSize <= fileSizeMaximum) {
+
+        return true;
+      }
+    }
+
+    return false;
+
+  }
+
+  getFileUrl(name): string {
+
+    return Tabvn.config().get("fileServerUrl") + '/' + name;
+  }
+
+
+}
+
+```
