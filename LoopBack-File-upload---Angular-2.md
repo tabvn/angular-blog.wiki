@@ -7,19 +7,24 @@
 
 ## Configurations:
 * Server/middleware.json add : 
-    ````"parse": {````
-    ````"body-parser#json": {````
-      ````"params": {````
-        ````"limit": "50mb"````
-      ````}````
-    ````},````
-    ````"body-parser#urlencoded": {````
-      ````"params": {````
-        ````"limit": "50mb",````
-        ````"extended": true````
-      ````}````
-    ````}````
-  ````},````
+`
+"parse": {
+    "body-parser#json": {
+      "params": {
+        "limit": "50mb"
+      }
+    },
+    "body-parser#urlencoded": {
+      "params": {
+        "limit": "50mb",
+        "extended": true
+      }
+    }
+  },
+
+`
+   
+
 * in server/model-config.json create new model , set public false 
 
 `"container": {
