@@ -604,3 +604,15 @@ export class FileService {
 }
 
 ```
+
+
+* Use file upload component in another component 
+
+```html
+<div class="form-group">
+      <label id="post-images">Image</label>
+      <image-upload [value]="images" [description]="'Image file only.'" [elementId]="'post-images'" [limit]="5"
+                    [multiple]="false" (onUpload)="onImageUpload($event)"
+                    (onDelete)="onImageDelete($event)"></image-upload>
+    </div>
+```
