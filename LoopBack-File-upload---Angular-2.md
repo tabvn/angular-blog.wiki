@@ -69,8 +69,7 @@
     }
   ],
   "methods": {}
-}
-`
+}`
 * Create /common/model/file.js
 `'use strict';
 
