@@ -323,7 +323,6 @@ module.exports = function (File) {
 
 import {Component, OnInit, Input, Output, EventEmitter, OnChanges, ViewChild} from '@angular/core';
 import {FileService} from "../../file.service";
-import {Tabvn} from "../../tabvn";
 import {FileObject} from "../../file";
 import {Subject} from "rxjs";
 
@@ -446,5 +445,30 @@ export class ImageUploadComponent implements OnInit, OnChanges {
 
 }
 
+
+```
+
+* Template of the component
+```html
+
+<div class="form-group image-upload-wrapper">
+  <label>{{label}}</label>
+  <span class="uploading" *ngIf="uploading"></span>
+  <div *ngIf="files.length < limit">
+    <input [hidden]="files.length > limit" #fileInput (change)="onFileChange(fileInput)" type="file" id="{{elementId}}"
+           [multiple]="false" accept="image/*">
+    <p class="help-block">{{description}}.</p>
+  </div>
+
+  <p *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</p>
+  <ul *ngIf="files.length" class="uploaded-images">
+    <li *ngFor="let file of files; let i = index">
+      <img width="50" height="50" src='{{ fileService.getFileUrl(file.name) }}' alt=""/>
+      <span title="Delete" (click)="onDeleteFile(i)" class="delete"><i class="fa fa-trash"></i></span>
+    </li>
+  </ul>
+
+
+</div>
 
 ```
